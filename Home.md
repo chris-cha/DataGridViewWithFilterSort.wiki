@@ -3,11 +3,11 @@
 The Windows Winform GridView supports very basic filter and sort features.
 So, I am using DataGridViewFilter https://github.com/DartAlex/DataGridViewWithFilter/wiki
 
-The goal of this article is for the followings:
-Showing Data in Gridview with Winform
-With Filtering
-With Sorting
-Showing Row number in the row header
+### The goal of this article is for the followings:
+* Showing Data in Gridview with Winform
+* With Filtering
+* With Sorting
+* Showing Row number in the row header
 
 This Winform grid view is simple and easy to use.
 
