@@ -36,6 +36,7 @@ void DateTimeCtrl_TextChanged(object sender, EventArgs e)
 ```
 Sorting
 To sort data by a column header, you need to create the ColumnHeaderMouseClick in the GridView.
+```csharp
 private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
 {
    //new column status just clicked
@@ -54,8 +55,9 @@ private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCell
             SortOrder.Ascending : SortOrder.Descending;
     }
 }
-
+```
 Shoing Row number in row header
+```csharp
 private void gridViewDash_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
 {
     // Cast the sender as a DataGridView control
@@ -70,7 +72,7 @@ private void gridViewDash_RowPostPaint(object sender, DataGridViewRowPostPaintEv
     // Draw the row index text using TextRenderer.DrawText with center alignment
     TextRenderer.DrawText(e.Graphics, rowIdx, this.Font, headerBounds, SystemColors.ControlText, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter);
 }
-
+```
 Setting the SortMode property of each column in the DataGridView control to DataGridViewColumnSortMode.Programmatic. This means that when a user clicks on a column header, the ColumnHeaderMouseClick event will be raised, allowing the user to handle the sorting logic.
 
 By default, the SortMode property is set to Automatic, which means that the control will handle sorting automatically based on the data type of each column. However, this behavior may not always be desirable or appropriate for your needs.
@@ -79,7 +81,7 @@ Binding different source
 I have many buttons with one Gridview. So, when I click each button, I want to load data from a DB and bind it to the Gridview.
 So, each data is ready, I call a function to bind the data table source.
 DataTable type is easyer to bind to a Gridview rather than an object type to handle all these features for my experience.
-
+```
 public void LoadDataToGridView(DataTable dtSourceTable, string searchExpression = null)
 {
     // If the source table is null, return
@@ -107,11 +109,12 @@ public void LoadDataToGridView(DataTable dtSourceTable, string searchExpression 
         MessageBox.Show(ex.Message);
     }
 }
-
+```
 Binding with Filtered data.
 You can load data from DB or Files, and sometime you need to shows only what you need for some reason.
 Then you can apply the filter option before binding data to the gridview.
 See the above SelectsearchExpression).
 Here you can see my example. But you can find more details in MS online document.
+```csharp
 searchExpression = " (ETA > 7.5 OR ETA < -2.0) ";
-
+```
