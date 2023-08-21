@@ -12,7 +12,7 @@ Showing Row number in the row header
 This Winform grid view is simple and easy to use.
 
 The following files are required.
-```csharp
+```
 ColumnFilterClickedEventArg.cs
 DataGridFilterHeader.cs
 DataGridViewWithFilter.cs
