@@ -36,7 +36,7 @@ void DateTimeCtrl_TextChanged(object sender, EventArgs e)
 ```
 Sorting
 To sort data by a column header, you need to create the ColumnHeaderMouseClick in the GridView.
-```csharp
+```
 private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
 {
    //new column status just clicked
@@ -57,7 +57,7 @@ private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCell
 }
 ```
 Shoing Row number in row header
-```csharp
+```c#
 private void gridViewDash_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
 {
     // Cast the sender as a DataGridView control
@@ -81,7 +81,7 @@ Binding different source
 I have many buttons with one Gridview. So, when I click each button, I want to load data from a DB and bind it to the Gridview.
 So, each data is ready, I call a function to bind the data table source.
 DataTable type is easyer to bind to a Gridview rather than an object type to handle all these features for my experience.
-```
+```c#
 public void LoadDataToGridView(DataTable dtSourceTable, string searchExpression = null)
 {
     // If the source table is null, return
