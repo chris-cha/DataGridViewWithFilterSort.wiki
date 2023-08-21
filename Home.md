@@ -21,22 +21,32 @@ FilterStatus.cs
 Where to save it?
 Ideally, create a folder and keep it and rename the namespace to reference it.
 
+Sorting
+![image](https://github.com/chris-cha/DataGridViewWithFilterSort/assets/4674272/e43c94e6-c2db-4599-a7cc-7e34b880aa86)
 
 Adding Sort function to DataGridViewWithFilter.cs
 ```csharp
 public void Sort(object sender, EventArgs e)void textBoxCtrl_TextChanged(object sender, EventArgs e)
         {
             (this.DataSource as DataTable).DefaultView.RowFilter = string.Format("convert([" + 
-Filter for DateTime with proper format:
+```
+
+Filter for DateTime with the proper format:
+![image](https://github.com/chris-cha/DataGridViewWithFilterSort/assets/4674272/5aa56832-b530-49e2-90af-560391c5a260)
+
+```c#
 void DateTimeCtrl_TextChanged(object sender, EventArgs e)
         {
             (this.DataSource as DataTable).DefaultView.RowFilter = string.Format("convert([" + this.Columns[columnIndex].Name + "], 'System.String') >= #{0}#", DateTimeCtrl.Value.ToString("MM/dd/yyyy"));
         }
 
 ```
+
 Sorting
+![image](https://github.com/chris-cha/DataGridViewWithFilterSort/assets/4674272/f419fa98-ceb8-40eb-b804-3da1fa15dfa0)
+
 To sort data by a column header, you need to create the ColumnHeaderMouseClick in the GridView.
-```
+```c#
 private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
 {
    //new column status just clicked
@@ -56,7 +66,10 @@ private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCell
     }
 }
 ```
-Shoing Row number in row header
+
+Showing Row number in the row header
+![image](https://github.com/chris-cha/DataGridViewWithFilterSort/assets/4674272/59721acd-78b7-4b9d-82d6-c08ff344abeb)
+
 ```c#
 private void gridViewDash_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
 {
@@ -80,7 +93,7 @@ By default, the SortMode property is set to Automatic, which means that the cont
 Binding different source
 I have many buttons with one Gridview. So, when I click each button, I want to load data from a DB and bind it to the Gridview.
 So, each data is ready, I call a function to bind the data table source.
-DataTable type is easyer to bind to a Gridview rather than an object type to handle all these features for my experience.
+DataTable type is easier to bind to a Gridview rather than an object type to handle all these features for my experience.
 ```c#
 public void LoadDataToGridView(DataTable dtSourceTable, string searchExpression = null)
 {
@@ -110,11 +123,14 @@ public void LoadDataToGridView(DataTable dtSourceTable, string searchExpression 
     }
 }
 ```
+
 Binding with Filtered data.
-You can load data from DB or Files, and sometime you need to shows only what you need for some reason.
+![image](https://github.com/chris-cha/DataGridViewWithFilterSort/assets/4674272/ba7f0e24-710a-471e-ad37-c135f5a5b420)
+
+You can load data from DB or Files, and sometimes you need to show only what you need for some reason.
 Then you can apply the filter option before binding data to the gridview.
 See the above SelectsearchExpression).
 Here you can see my example. But you can find more details in MS online document.
-```csharp
+```c#
 searchExpression = " (ETA > 7.5 OR ETA < -2.0) ";
 ```
