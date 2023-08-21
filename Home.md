@@ -12,16 +12,18 @@ Showing Row number in the row header
 This Winform grid view is simple and easy to use.
 
 The following files are required.
+```csharp
 ColumnFilterClickedEventArg.cs
 DataGridFilterHeader.cs
 DataGridViewWithFilter.cs
 FilterStatus.cs
-
+```
 Where to save it?
 Ideally, create a folder and keep it and rename the namespace to reference it.
 
 
 Adding Sort function to DataGridViewWithFilter.cs
+```csharp
 public void Sort(object sender, EventArgs e)void textBoxCtrl_TextChanged(object sender, EventArgs e)
         {
             (this.DataSource as DataTable).DefaultView.RowFilter = string.Format("convert([" + 
@@ -31,7 +33,7 @@ void DateTimeCtrl_TextChanged(object sender, EventArgs e)
             (this.DataSource as DataTable).DefaultView.RowFilter = string.Format("convert([" + this.Columns[columnIndex].Name + "], 'System.String') >= #{0}#", DateTimeCtrl.Value.ToString("MM/dd/yyyy"));
         }
 
-
+```
 Sorting
 To sort data by a column header, you need to create the ColumnHeaderMouseClick in the GridView.
 private void gridViewDash_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
