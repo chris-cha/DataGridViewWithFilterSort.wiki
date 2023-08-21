@@ -4,6 +4,7 @@ The Windows Winform GridView supports very basic filter and sort features.
 So, I am using DataGridViewFilter https://github.com/DartAlex/DataGridViewWithFilter/wiki
 
 ### The goal of this article is for the followings:
+
 * Showing Data in Gridview with Winform
 * With Filtering
 * With Sorting
